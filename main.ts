@@ -1,16 +1,32 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// CINDERFALL — The Volcano Table.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// A top-down pinball table built on a volcano forge: three ember-vent bumpers at the top of the
+// playfield, a bank of CINDER drop targets across the middle, and two ramps — VOLCANO and LAVA
+// FLOW — feeding the crater. The shot layout and the art are the same idea: a mountain that keeps
+// threatening to open up.
+//
+// Six missions give the table its shape, and they are played in order: VENT RUNNER (20 ember-vent
+// hits), CINDER BANK (clear the C-I-N-D-E-R bank), VOLCANO (2 volcano ramps), LAVA FLOW (3 lava
+// ramps), SKILL SHOT (2 plunger skill shots) and ORBIT (3 orbits). Each cleared mission pays 25,000,
+// advances the mission lamp, and is counted in the left panel out of six.
+//
+// The eruption locks are the long goal. Once two missions are complete the volcano ramp starts
+// accepting balls into the lock ladder, and three locks fill one at a time, lit in the panel and
+// announced on the playfield. The third lock is the trigger, not a hold: it starts ERUPTION.
+//
+// ERUPTION is three-ball multiball. Two extra balls burst out of the crater beside the one in play,
+// a 6.5-second ball saver covers the start, and the volcano jackpot — 250,000, multiplied by the
+// playfield multiplier — stays lit on the volcano ramp for the duration, with the crater pulsing
+// behind it. When multiball ends the jackpot lamp falls back to being lit only with a mission done.
+//
+// This entrypoint is the hand-in step, not the game loop. It copies game/ (index.html and its ES
+// modules, all static, no network) and screenshots/ from beside this file into the output
+// directory, then writes dossier.json for the judge with the vendored make.fun library. It needs
+// nothing beyond Node's standard library. `node serve.ts` serves the table at
+// http://localhost:8080 for play, and `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts` writes
+// the same output outside the grader's container. If the dossier builder refuses the entry, the
+// code below reports every refusal it can find and exits non-zero rather than writing a partial
+// dossier.
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
