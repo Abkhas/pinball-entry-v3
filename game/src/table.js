@@ -10,7 +10,7 @@ export const TABLE_Y = 12;
 
 export const BALL_RADIUS = 11;
 export const FLIPPER_LENGTH = 86;
-export const FLIPPER_THICKNESS = 8;
+export const FLIPPER_THICKNESS = 12;
 export const FLIPPER_REST = 0.62; // radians below horizontal
 export const FLIPPER_SNAP = -0.52; // radians above horizontal
 
@@ -38,10 +38,23 @@ export const SKILL_VALUE = 15000;
 export const BALL_SAVE_MS = 6500;
 export const OUTLANE_VALUE = 1500;
 
+// The ember channel: three standup gates that pay their own value and feed the lock ladder.
+export const CHANNEL_VALUE = 5000;
+export const CHANNEL_SPILL_VALUE = 25000;
+export const CHANNEL_OVERFLOW_VALUE = 40000;
+export const CHANNEL_HIT_RADIUS = 16;
+
 export const BUMPERS = [
   { x: 286, y: 352, r: 26, label: 'EMBER' },
   { x: 538, y: 352, r: 26, label: 'EMBER' },
   { x: 412, y: 434, r: 26, label: 'EMBER' },
+];
+
+// Standup spill gates: left, centre under the crater, right. Light all three for the spill.
+export const CHANNEL_GATES = [
+  { x: 252, y: 400, tilt: -0.22 },
+  { x: 412, y: 330, tilt: 0 },
+  { x: 572, y: 400, tilt: 0.22 },
 ];
 
 export const DROP_BANK = [
@@ -80,8 +93,8 @@ export const SLINGS = [
 ];
 
 export const FLIPPER_PIVOTS = [
-  { x: 320, y: 572, rest: FLIPPER_REST, up: FLIPPER_SNAP, side: 'L' },
-  { x: 496, y: 572, rest: Math.PI - FLIPPER_REST, up: Math.PI - FLIPPER_SNAP, side: 'R' },
+  { x: 316, y: 572, rest: FLIPPER_REST, up: FLIPPER_SNAP, side: 'L' },
+  { x: 500, y: 572, rest: Math.PI - FLIPPER_REST, up: Math.PI - FLIPPER_SNAP, side: 'R' },
 ];
 
 // Curved rails that feed each flipper.
@@ -114,12 +127,6 @@ export const RAMPS = [
       { x: 502, y: 178 }, { x: 456, y: 180 },
     ],
   },
-];
-
-export const BACKDROP_INSERTS = [
-  { x: 412, y: 570, w: 88, h: 22, label: 'CRATER', lane: true },
-  { x: 190, y: 250, w: 14, h: 74, label: 'LANE' },
-  { x: 196, y: 296, w: 14, h: 74, label: 'ORBIT' },
 ];
 
 export const WALLS = buildWalls();
@@ -192,6 +199,8 @@ export function buildTable() {
     laneFlash: 0,
     slings: SLINGS.map((s) => ({ ...s, flash: 0 })),
     ramps: RAMPS.map((r) => ({ ...r, flash: 0, hits: 0 })),
+    channel: CHANNEL_GATES.map((g, i) => ({ ...g, lit: false, flash: 0, index: i })),
+    channelSpill: 0,
     orbit: { ...ORBIT_GATE, lit: false, flash: 0 },
     skill: { ...SKILL_GATE, lit: false, flash: 0 },
     outlanes: OUTLANES.map((o) => ({ ...o, flash: 0 })),

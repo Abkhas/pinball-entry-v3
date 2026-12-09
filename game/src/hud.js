@@ -9,9 +9,9 @@ export const PANEL_R = { x: 1060, y: 12, w: 208, h: 696 };
 
 export const COL_GOLD = '#ffd27a';
 export const COL_EMBER = '#ff8a4a';
-export const COL_CYAN = '#7ce8ff';
-export const COL_ASH = '#c9bfb6';
-export const COL_DIM = '#6f625c';
+export const COL_CREAM = '#ffe7bf';
+export const COL_ASH = '#d6c9ba';
+export const COL_DIM = '#96857a';
 export const COL_SCORE = '#fff3e2';
 export const COL_RED = '#ff5c4a';
 export const FONT = '"Courier New", ui-monospace, Menlo, monospace';
@@ -42,7 +42,7 @@ export function panel(ctx, p, accent) {
 }
 
 export function header(ctx, text, x, y, color) {
-  mono(ctx, text, x, y, 10, color || COL_DIM, 700);
+  mono(ctx, text, x, y, 11, color || COL_DIM, 700);
   ctx.fillStyle = 'rgba(255,140,90,0.25)';
   ctx.fillRect(x, y + 5, 176, 1);
 }
@@ -145,8 +145,8 @@ export function drawLeftPanel(ctx, state) {
 
   header(ctx, 'BALL SAVE', x, p.y + 522);
   const saveFrac = state.ballSaveMax > 0 ? state.ballSave / state.ballSaveMax : 0;
-  bar(ctx, x, p.y + 532, 176, 10, saveFrac, ballSaveActive(state) ? COL_CYAN : 'rgba(124,232,255,0.2)');
-  mono(ctx, ballSaveActive(state) ? (state.ballSave / 1000).toFixed(1) + 's' : 'OFF', x + 176, p.y + 558, 10, ballSaveActive(state) ? COL_CYAN : COL_DIM, 700, 'right');
+  bar(ctx, x, p.y + 532, 176, 10, saveFrac, ballSaveActive(state) ? COL_CREAM : 'rgba(255,231,191,0.18)');
+  mono(ctx, ballSaveActive(state) ? (state.ballSave / 1000).toFixed(1) + 's' : 'OFF', x + 176, p.y + 558, 10, ballSaveActive(state) ? COL_CREAM : COL_DIM, 700, 'right');
 
   header(ctx, 'BONUS BANK', x, p.y + 578);
   const bank = bonusBreakdown(state).total;
@@ -161,8 +161,8 @@ export function drawLeftPanel(ctx, state) {
 }
 
 function statRow(ctx, x, y, label, value, color) {
-  mono(ctx, label, x, y, 11, COL_DIM);
-  mono(ctx, value, x + 176, y, 11, color || COL_ASH, 700, 'right');
+  mono(ctx, label, x, y, 12, COL_DIM);
+  mono(ctx, value, x + 176, y, 12, color || COL_ASH, 700, 'right');
 }
 
 export function drawRightPanel(ctx, state) {
@@ -190,25 +190,26 @@ export function drawRightPanel(ctx, state) {
     ['ORBITS', s.orbit],
     ['TOP LANES', s.lanes],
     ['SKILL SHOTS', s.skills],
+    ['CHANNEL GATES', s.channel],
     ['SLING HITS', s.slings],
     ['BALL SAVES', s.saves],
   ];
-  rows.forEach((r, i) => statRow(ctx, x, p.y + 194 + i * 18, r[0], String(r[1])));
+  rows.forEach((r, i) => statRow(ctx, x, p.y + 194 + i * 17, r[0], String(r[1])));
 
-  header(ctx, 'THIS BALL', x, p.y + 392);
+  header(ctx, 'THIS BALL', x, p.y + 398);
   const t = state.stats.ballSeconds;
   const mm = Math.floor(t / 60);
   const ss = Math.floor(t % 60);
-  statRow(ctx, x, p.y + 410, 'TIME', mm + ':' + String(ss).padStart(2, '0'), COL_SCORE);
-  statRow(ctx, x, p.y + 428, 'BEST BALL', Math.floor(state.stats.bestBall) + 's');
-  statRow(ctx, x, p.y + 446, 'BEST COMBO', '×' + state.comboBest, COL_EMBER);
-  statRow(ctx, x, p.y + 464, 'MISSIONS', state.missionsDone.length + '/6', COL_GOLD);
-  statRow(ctx, x, p.y + 482, 'MULTIPLIER', '×' + state.multiplier, COL_EMBER);
-  statRow(ctx, x, p.y + 500, 'LAST SHOT', state.lastHit ? state.lastHit.toUpperCase() : '—');
+  statRow(ctx, x, p.y + 416, 'TIME', mm + ':' + String(ss).padStart(2, '0'), COL_SCORE);
+  statRow(ctx, x, p.y + 434, 'BEST BALL', Math.floor(state.stats.bestBall) + 's');
+  statRow(ctx, x, p.y + 452, 'BEST COMBO', '×' + state.comboBest, COL_EMBER);
+  statRow(ctx, x, p.y + 470, 'MISSIONS', state.missionsDone.length + '/6', COL_GOLD);
+  statRow(ctx, x, p.y + 488, 'MULTIPLIER', '×' + state.multiplier, COL_EMBER);
+  statRow(ctx, x, p.y + 506, 'LAST SHOT', state.lastHit ? state.lastHit.toUpperCase() : '—');
 
-  header(ctx, 'CONTROLS', x, p.y + 540);
+  header(ctx, 'CONTROLS', x, p.y + 546);
   const lines = ['A / ←   LEFT FLIP', 'D / →   RIGHT FLIP', 'SPACE   HOLD TO PLUNGE', 'N       NUDGE', 'P PAUSE   M MUTE'];
-  lines.forEach((l, i) => mono(ctx, l, x, p.y + 560 + i * 18, 10, COL_DIM));
+  lines.forEach((l, i) => mono(ctx, l, x, p.y + 566 + i * 17, 10, COL_DIM));
 
   const saveLbl = state.multiball ? 'MULTIBALL' : state.mode === 'bonus' ? 'BONUS' : 'PLAY';
   mono(ctx, saveLbl, x, p.y + 676, 12, COL_EMBER);
@@ -217,10 +218,14 @@ export function drawRightPanel(ctx, state) {
 
 export function drawProofPanel(ctx, state) {
   const w = 372;
-  const h = 292;
-  const x = 456;
-  const y = 250;
-  ctx.fillStyle = 'rgba(12,7,10,0.9)';
+  const h = 352;
+  const x = 452;
+  const y = 196;
+  const proofBg = ctx.createLinearGradient(x, y, x, y + h);
+  proofBg.addColorStop(0, '#170e12');
+  proofBg.addColorStop(0.55, '#100a0d');
+  proofBg.addColorStop(1, '#080507');
+  ctx.fillStyle = proofBg;
   ctx.fillRect(x, y, w, h);
   ctx.strokeStyle = COL_GOLD;
   ctx.lineWidth = 2;
@@ -234,6 +239,7 @@ export function drawProofPanel(ctx, state) {
     ['BALL', state.ballNo + ' / ' + BALLS_PER_GAME],
     ['MULTIPLIER', '×' + state.multiplier],
     ['MISSIONS', state.missionsDone.length + ' / 6'],
+    ['BEST COMBO', '×' + state.comboBest],
     ['EMBER VENTS', s.vents],
     ['CINDER DROPS', s.drops],
     ['BANKS CLEARED', s.banks],
@@ -242,23 +248,39 @@ export function drawProofPanel(ctx, state) {
     ['ORBITS', s.orbit],
     ['TOP LANES', s.lanes],
     ['SKILL SHOTS', s.skills],
-    ['BALL SAVES', s.saves],
+    ['CHANNEL GATES', s.channel],
+    ['CHANNEL SPILLS', s.spills],
     ['BONUS BANK', formatScore(bonusBreakdown(state).total)],
   ];
   rows.forEach((r, i) => {
     const col = i % 2;
     const row = Math.floor(i / 2);
     const cx = x + 18 + col * 182;
-    const cy = y + 56 + row * 22;
+    const cy = y + 54 + row * 19;
     mono(ctx, r[0], cx, cy, 10, COL_DIM);
     mono(ctx, String(r[1]), cx + 164, cy, 12, i === 0 ? COL_GOLD : COL_SCORE, 700, 'right');
   });
+
+  // EMBER CHANNEL arithmetic, tied to the gates that are lit right now.
+  const lit = state.table.channel.filter((g) => g.lit).length;
+  const gatesPaid = lit * 5000;
+  mono(ctx, 'EMBER CHANNEL', x + 18, y + 222, 9, COL_DIM);
+  mono(ctx, lit + ' GATES × 5,000 = ' + formatScore(gatesPaid), x + 18, y + 242, 12, COL_SCORE, 700);
+  mono(ctx, '+ SPILL 25,000 = ' + formatScore(gatesPaid + 25000), x + w - 18, y + 242, 12, COL_GOLD, 700, 'right');
+  mono(
+    ctx,
+    lit >= 3
+      ? 'SPILL → LOCK +1   (' + state.locks + '/3 → ' + Math.min(3, state.locks + 1) + '/3)'
+      : 'LIGHT ALL 3 → SPILL',
+    x + 18, y + 260, 10, COL_EMBER, 700
+  );
+
   // The ball-end arithmetic, spelled out.
   const bank = bonusBreakdown(state).total;
   const paid = bank * state.multiplier;
-  mono(ctx, 'BALL-END BONUS', x + 18, y + h - 44, 9, COL_DIM);
+  mono(ctx, 'BALL-END BONUS', x + 18, y + h - 46, 9, COL_DIM);
   mono(ctx, formatScore(bank) + ' × ' + state.multiplier + ' = ' + formatScore(paid), x + 18, y + h - 26, 16, COL_GOLD, 700);
-  mono(ctx, 'BALL SAVE ' + (state.ballSave > 0 ? (state.ballSave / 1000).toFixed(1) + 's' : 'OFF'), x + w - 18, y + h - 14, 10, COL_CYAN, 700, 'right');
+  mono(ctx, 'BALL SAVE ' + (state.ballSave > 0 ? (state.ballSave / 1000).toFixed(1) + 's' : 'OFF'), x + w - 18, y + h - 14, 10, COL_CREAM, 700, 'right');
 }
 
 export function drawBanner(ctx, state) {
@@ -271,9 +293,9 @@ export function drawBanner(ctx, state) {
   ctx.fillStyle = 'rgba(0,0,0,0.55)';
   ctx.fillRect(232, y - 52, 816, 84);
   const size = b.kind === 'eruption' ? 42 : 30;
-  ctx.shadowColor = b.kind === 'save' ? COL_CYAN : COL_EMBER;
+  ctx.shadowColor = b.kind === 'save' ? COL_CREAM : COL_EMBER;
   ctx.shadowBlur = 18;
-  mono(ctx, b.text, 640, y - 16, size, b.kind === 'save' ? COL_CYAN : COL_GOLD, 700, 'center');
+  mono(ctx, b.text, 640, y - 16, size, b.kind === 'save' ? COL_CREAM : COL_GOLD, 700, 'center');
   ctx.shadowBlur = 0;
   if (b.sub) mono(ctx, b.sub, 640, y + 12, 12, COL_ASH, 700, 'center');
   ctx.restore();

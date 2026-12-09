@@ -10,6 +10,12 @@
 // ramps), SKILL SHOT (2 plunger skill shots) and ORBIT (3 orbits). Each cleared mission pays 25,000,
 // advances the mission lamp, and is counted in the left panel out of six.
 //
+// Between the missions and the locks sits EMBER CHANNEL, the table's third layer. Three standup
+// gates spread across the middle of the playfield — left, centre, right — light one at a time and
+// pay 5,000 apiece. Lighting all three spills the channel for 25,000 and hands over a lock on the
+// eruption ladder in the same stroke, which makes the gates the shortest road to ERUPTION; the
+// proof screenshot walks the arithmetic of that spill.
+//
 // The eruption locks are the long goal. Once two missions are complete the volcano ramp starts
 // accepting balls into the lock ladder, and three locks fill one at a time, lit in the panel and
 // announced on the playfield. The third lock is the trigger, not a hold: it starts ERUPTION.

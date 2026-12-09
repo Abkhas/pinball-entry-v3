@@ -4,6 +4,7 @@ import { PLUNGER_LANE } from './table.js';
 import { bonusBreakdown, lowerMultiplier } from './scoring.js';
 import { spendBallSave, armBallSave } from './ball-save.js';
 import { endMultiball } from './modes.js';
+import { resetChannel } from './ember-channel.js';
 import { sfx } from './audio.js';
 
 export const BONUS_DELAY = 0.9;
@@ -76,6 +77,7 @@ export function finishBall(state) {
   state.skillLit = false;
   state.tilt = 0;
   state.ballStartT = 0;
+  resetChannel(state);
   state.bonus = { base: 0, total: 0, shown: 0, t: 0, running: false, rows: [], row: 0, mult: 1, banked: true, holdT: 0 };
   state.lastScore = state.score;
   state.banner = { text: 'BALL ' + state.ballNo, sub: 'PLAYER ONE · ' + formatScore(state.score), life: 2.2, kind: 'ball' };

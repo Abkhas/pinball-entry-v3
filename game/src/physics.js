@@ -6,6 +6,7 @@ import { updateFlippers, collideFlipper } from './flippers.js';
 import { collideBumpers, updateBumpers } from './bumpers.js';
 import { collideDrops, checkRollovers, checkOutlanes, updateTargets } from './targets.js';
 import { collideRamps, updateRamps, collideCrater, updateRampFx } from './ramps.js';
+import { collideEmberChannel, updateChannel } from './ember-channel.js';
 import { drainBall, updateBonus } from './bonus.js';
 import { award } from './scoring.js';
 import { updateBallSave } from './ball-save.js';
@@ -116,6 +117,7 @@ function stepBall(state, ball, dt) {
   collideWalls(state, ball, dt);
   collideBumpers(state, ball);
   collideDrops(state, ball);
+  collideEmberChannel(state, ball);
   collideCrater(state, ball);
   collideRamps(state, ball);
   for (const f of state.flippers) collideFlipper(ball, f);
@@ -204,6 +206,7 @@ export function stepGame(state, dt) {
     }
     updateBumpers(state, frame);
     updateTargets(state, frame);
+    updateChannel(state, frame);
     updateRampFx(state, frame);
     updateSkillFx(state, frame);
     updateBallSave(state, frame);

@@ -79,6 +79,7 @@ export function bonusBreakdown(state) {
     { label: 'VOLCANO RAMPS', hits: s.volcano, unit: 500 },
     { label: 'TOP LANES', hits: s.lanes, unit: 100 },
     { label: 'ORBITS', hits: s.orbit, unit: 250 },
+    { label: 'CHANNEL GATES', hits: s.channel, unit: 250 },
     { label: 'SLINGSHOTS', hits: s.slings, unit: 25 },
   ];
   let total = 0;

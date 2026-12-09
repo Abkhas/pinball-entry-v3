@@ -62,6 +62,7 @@ export function createState() {
     stats: {
       vents: 0, drops: 0, banks: 0, lanes: 0, laneSets: 0,
       lava: 0, volcano: 0, orbit: 0, skills: 0, slings: 0,
+      channel: 0, spills: 0,
       saves: 0, ballSeconds: 0, bestBall: 0, hits: 0,
     },
     missionsDone: [],
